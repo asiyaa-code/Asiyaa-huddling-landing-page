@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+   integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+   crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <title>Frontend Mentor | Huddle landing page with single introductory section</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <!-- Load library from the CDN -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+
+
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="spinner">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  <!-- main Website -->
+
+  <div id="main">
+    <header>
+      <div class="logo">
+        <a href="#">
+          <img src="./images/logo.svg" alt="">
+        </a>
+      </div>
+    </header>
+
+    <main class="main-content" data-aos="fade-up"
+     data-aos-duration="3000">
+      <div class="main-image" >
+        <img src="./images/illustration-mockups.svg" alt="">
+      </div>
+      <div class="main-content-text">
+        <h1 id="element"> </h1>
+        <p>Huddle re-imagines the way we build communities. You have a voice, but so does your audience.
+          Create connections with your users as you engage in genuine discussion. </p>
+        <button onclick="window.dialog.showModal();"> Register </button>
+
+
+      </div>
+         <div class="dialogbox">
+           <dialog id="dialog">
+      <form method="post" id="newsletter-form" action="https://formspree.io/f/mnngodlz" >
+        <h2>Subscribe to our Newsletter</h2>
+        <label for="email">Email address:</label><br>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required><br><br>
+        <button type="submit">Subscribe</button>
+        <!-- <button type="button" onclick="window.dialog2.showModal();">Open 2nd Dialog</button> -->
+        <button type="button" onclick="window.dialog.close();">Close</button>
+      </form>
+    </dialog>
+         </div>
+    </main>
+
+  </div>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    window.onload = function () {
+      setTimeout(function () {
+        document.querySelector('#loader').style.display = "block";
+        document.querySelector('#loader').style.display = "none";
+      }, 1000)
+    }
+     AOS.init();
+     var typed = new Typed('#element', {
+      strings: ['Build The Community', 'Build The Community Your Fans Will Love'],
+      typeSpeed: 90,
+    });
+  </script>
+</body>
+
+     <footer class="icons">
+    <div class="icon">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+</html>

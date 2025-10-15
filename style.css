@@ -1,0 +1,375 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+    margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        interpolate-size: allow-keywords;
+    }
+}
+
+body {
+    /* 4. Add accessible line-height */
+    line-height: 1.5;
+    /* 5. Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+    isolation: isolate;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+#loader {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+    z-index: 999;
+}
+
+
+.spinner {
+    width: 44.8px;
+    height: 44.8px;
+    animation: spinner-y0fdc1 2s infinite ease;
+    transform-style: preserve-3d;
+}
+
+.spinner>div {
+    background-color: rgba(71, 75, 255, 0.2);
+    height: 100%;
+    position: absolute;
+    width: 100%;
+    border: 2.2px solid #474bff;
+}
+
+.spinner div:nth-of-type(1) {
+    transform: translateZ(-22.4px) rotateY(180deg);
+}
+
+.spinner div:nth-of-type(2) {
+    transform: rotateY(-270deg) translateX(50%);
+    transform-origin: top right;
+}
+
+.spinner div:nth-of-type(3) {
+    transform: rotateY(270deg) translateX(-50%);
+    transform-origin: center left;
+}
+
+.spinner div:nth-of-type(4) {
+    transform: rotateX(90deg) translateY(-50%);
+    transform-origin: top center;
+}
+
+.spinner div:nth-of-type(5) {
+    transform: rotateX(-90deg) translateY(50%);
+    transform-origin: bottom center;
+}
+
+.spinner div:nth-of-type(6) {
+    transform: translateZ(22.4px);
+}
+
+@keyframes spinner-y0fdc1 {
+    0% {
+        transform: rotate(45deg) rotateX(-25deg) rotateY(25deg);
+    }
+
+    50% {
+        transform: rotate(45deg) rotateX(-385deg) rotateY(25deg);
+    }
+
+    100% {
+        transform: rotate(45deg) rotateX(-385deg) rotateY(385deg);
+    }
+}
+
+/* main */
+
+body {
+    background: #4b55af;
+    background: linear-gradient(45deg, #4b55af 100%, #e882e8 20%);
+    height: 100%;
+    width: 100%;
+}
+
+#main {
+    width: 100%;
+    height: 100vh;
+    background-image: url('./images/bg-desktop.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+}
+
+header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100px;
+    padding: 0 50px;
+}
+
+
+.main-content {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: center;
+    height: 89%;
+    padding: 2vw;
+}
+
+.main-image {
+    width: 100%;
+    height: 100%;
+}
+
+.main-image img {
+    width: 100%;
+}
+
+.main-content-text h1 {
+    font-family: "Poppins", sans-serif;
+    font-size: 4vw;
+    color: #fff;
+}
+
+.main-content-text p {
+    font-family: "Open Sans", sans-serif;
+    font-size: 1vw;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.main-content-text button {
+    padding: 12px 35px;
+    border-radius: 30px;
+    box-shadow: 0 1px 6px #000;
+    font-family: "Poppins", sans-serif;
+}
+
+
+.main-content-text button:hover {
+     background: linear-gradient(45deg, #e882e8, #4b55af);
+  cursor: pointer;
+}
+
+.dialogbox dialog{
+    position: absolute;
+    top: 50%;
+    left: 40%;
+}
+
+
+
+footer.icons {
+  position: fixed;
+  bottom: 30px;
+  Right: 30px;
+  z-index: 999;
+}
+
+.icons .icon {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icons .icon a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 18px;
+  text-decoration: none;
+  transition: 0.3s, color 0.3s;
+}
+
+.icons .icon a:hover {
+  background: linear-gradient(45deg, #e882e8, #4b55af);
+  cursor: pointer;
+  color: #fff;
+}
+
+
+
+
+
+@media (max-width:992px) {
+    #main {
+        width: 100svw;
+        height: 100svh;
+        background-image: url('./images/bg-mobile.svg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+    }
+
+    .main-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        height: auto;
+        gap: 0;
+        padding: unset;
+        position: relative;
+    }
+
+    .main-image {
+        width: unset;
+        height: unset;
+    }
+
+    .main-image img {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .main-content-text h1 {
+        font-family: "Poppins", sans-serif;
+        font-size: 8vw;
+        color: #fff;
+    }
+
+    .main-content-text p {
+        font-family: "Open Sans", sans-serif;
+        font-size: 3vw;
+        color: #fff;
+        margin-bottom: 10px;
+    }
+
+    header {
+        height: 100px;
+        padding: 0 10px;
+    }
+
+    .logo a img {
+        width: 180px;
+    }
+
+    .main-content-text button {
+        padding: 10px 66px;
+        border-radius: 25px;
+        font-family: "Poppins", sans-serif;
+        color: #4b55af;
+        border: none;
+        box-shadow: 0 1px 10px #000;
+    }
+
+    footer.icons {
+  position: fixed;
+  bottom: 10px;
+  right: 0;
+  left: 0;
+  z-index: 999;
+}
+
+.icons .icon {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icons .icon a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 16px;
+  text-decoration: none;
+  transition: 0.3s, color 0.3s;
+}
+
+.icons .icon a:hover {
+  background: linear-gradient(45deg, #e882e8, #4b55af);
+  color: #fff;
+}
+
+
+  }
+
+  
+  
+
+
+
+ 
+
+
+
+
